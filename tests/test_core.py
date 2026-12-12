@@ -12,7 +12,7 @@ from unittest.mock import patch
 from app import Handler, parse_leads
 from sales_intel.analysis import analyze
 from sales_intel.config import load_env
-from sales_intel.research import _PageParser
+from sales_intel.research import _PageParser, _candidate_domain_matches, _lead_city, research
 from sales_intel import store
 
 
@@ -38,6 +38,21 @@ class CoreTests(unittest.TestCase):
         self.assertNotIn("Navigation", result["text"])
         self.assertNotIn("Footer", result["text"])
         self.assertEqual(result["text"].count("Commercial roof repair"), 1)
+
+    def test_company_name_does_not_match_unrelated_domain(self):
+        lead = "Sunrise Plumbing & Drain Services – Tampa FL"
+        self.assertTrue(_candidate_domain_matches(lead, "https://sunriseplumbingdrain.com/"))
+        self.assertFalse(_candidate_domain_matches(lead, "https://sunriseplumbingteam.com/tampa/"))
+        self.assertFalse(_candidate_domain_matches(lead, "https://sunrisesunset.io/"))
+        self.assertFalse(_candidate_domain_matches("Joe's Backyard Landscaping – Phoenix AZ", "https://joes-yard.com/"))
+        self.assertEqual(_lead_city("BrightPlay Turf – Artificial Turf & Landscaping, Chicago IL"), "Chicago")
+        self.assertEqual(_lead_city("Blue Ridge HVAC Services – Roanoke VA"), "Roanoke")
+
+    def test_research_rejects_site_without_lead_city(self):
+        page = "<html><title>Blue Ridge HVAC Services</title><main><p>Commercial HVAC estimating for contractors and businesses.</p></main></html>"
+        with patch("sales_intel.research._resolve_name", return_value="https://blueridgehvacservices.com/"), patch("sales_intel.research._fetch", return_value=("https://blueridgehvacservices.com/", page)):
+            with self.assertRaisesRegex(ValueError, "did not confirm the lead location"):
+                research("Blue Ridge HVAC Services – Roanoke VA")
 
     def test_yes_requires_real_quote(self):
         source = {"lead": "Acme", "pages": [{"url": "https://example.com/", "title": "Acme", "text": "We repair roofs for warehouses and offices across Dallas."}]}

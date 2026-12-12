@@ -3,20 +3,20 @@ from __future__ import annotations
 
 import html
 import ipaddress
+import math
 import re
 import socket
 import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 import certifi
 
 USER_AGENT = "SalesIntelPrototype/1.0 (lead research; contact site owner for removal)"
-MAX_BYTES = 1_000_000
+MAX_BYTES = 3_000_000
 MAX_PAGES = 4
-BLOCKED_HOSTS = {"facebook.com", "instagram.com", "linkedin.com", "yelp.com", "yellowpages.com", "mapquest.com"}
+BLOCKED_HOSTS = {"facebook.com", "instagram.com", "linkedin.com", "yelp.com", "yellowpages.com", "mapquest.com", "wikipedia.org", "youtube.com", "x.com"}
 USEFUL_WORDS = ("about", "services", "products", "solutions", "commercial", "business", "industries", "customers")
 SKIP_TAGS = {"script", "style", "noscript", "nav", "footer", "header", "aside", "form", "svg"}
 
@@ -51,9 +51,7 @@ def _fetch(url: str) -> tuple[str, str]:
         content_type = response.headers.get_content_type()
         if content_type not in {"text/html", "application/xhtml+xml", "application/rss+xml", "application/xml", "text/xml"}:
             raise ValueError("Unsupported page content type")
-        raw = response.read(MAX_BYTES + 1)
-        if len(raw) > MAX_BYTES:
-            raise ValueError("Page is too large")
+        raw = response.read(MAX_BYTES)
         charset = response.headers.get_content_charset() or "utf-8"
         return response.geturl(), raw.decode(charset, errors="replace")
 
@@ -114,16 +112,44 @@ def _is_url(lead: str) -> bool:
     return bool(re.match(r"^https?://", lead, re.I))
 
 
+def _lead_city(lead: str) -> str | None:
+    match = re.search(r"(?:,|[–—-])\s*([A-Za-z][A-Za-z ]+?)\s+[A-Z]{2}$", lead)
+    return match.group(1).strip() if match else None
+
+
+def _candidate_domain_matches(name: str, url: str) -> bool:
+    core_name = re.split(r"\s+[–—-]\s+|,", name, maxsplit=1)[0]
+    tokens = [token for token in re.findall(r"[a-z0-9]+", core_name.lower()) if len(token) >= 3 and token not in {"and", "the", "llc", "inc"}]
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().removeprefix("www.")
+    if not host or any(host == blocked or host.endswith("." + blocked) for blocked in BLOCKED_HOSTS):
+        return False
+    domain = host.split(".")[0]
+    return bool(tokens and tokens[0] in domain and sum(token in domain for token in tokens) >= min(len(tokens), max(2, math.ceil(len(tokens) * 0.75))))
+
+
 def _resolve_name(name: str) -> str:
-    query = urllib.parse.quote(name + " official website")
-    _, feed = _fetch("https://www.bing.com/search?format=rss&q=" + query)
-    root = ET.fromstring(feed)
-    for item in root.findall(".//item"):
-        link = (item.findtext("link") or "").strip()
-        host = (urllib.parse.urlsplit(link).hostname or "").lower()
-        if host and not any(host == b or host.endswith("." + b) for b in BLOCKED_HOSTS) and "bing.com" not in host:
-            return _public_url(link)
-    raise ValueError("No plausible company website found; enter a URL instead")
+    core_name = re.split(r"\s+[–—-]\s+|,", name, maxsplit=1)[0]
+    for query_text in (name, core_name):
+        try:
+            _, markup = _fetch("https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote(query_text + " official website"))
+        except (ValueError, urllib.error.URLError, TimeoutError):
+            continue
+        page = _PageParser()
+        page.feed(markup)
+        for link in page.links:
+            parsed = urllib.parse.urlsplit(link)
+            if not (parsed.hostname or "").endswith("duckduckgo.com"):
+                continue
+            target = urllib.parse.parse_qs(parsed.query).get("uddg", [""])[0]
+            if _candidate_domain_matches(name, target):
+                return _public_url(target)
+    tokens = [token for token in re.findall(r"[a-z0-9]+", core_name.lower()) if len(token) >= 3 and token not in {"and", "the", "llc", "inc"}]
+    if tokens:
+        try:
+            return _public_url("https://" + "".join(tokens) + ".com/")
+        except ValueError:
+            pass
+    raise ValueError("No reliable company website found; enter a verified URL instead")
 
 
 def research(lead: str) -> dict:
@@ -138,6 +164,9 @@ def research(lead: str) -> dict:
         seen.add(url)
         try:
             final_url, markup = _fetch(url)
+            final_host = (urllib.parse.urlsplit(final_url).hostname or "").removeprefix("www.")
+            if final_host != home_host:
+                raise ValueError("Website redirected to a different domain; verify the lead URL")
             page = _PageParser()
             page.feed(markup)
             result = page.result()
@@ -155,8 +184,11 @@ def research(lead: str) -> dict:
                     if score and not re.search(r"\.(pdf|jpg|png|webp)$", path):
                         candidates.append((-score, urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", ""))))
                 queue.extend(url for _, url in sorted(set(candidates))[:MAX_PAGES - 1])
-        except (ValueError, urllib.error.URLError, TimeoutError, ET.ParseError) as exc:
+        except (ValueError, urllib.error.URLError, TimeoutError) as exc:
             errors.append(f"{url}: {exc}")
     if not pages:
         raise ValueError("No usable website text was extracted. " + "; ".join(errors[:2]))
+    city = _lead_city(lead) if not _is_url(lead) else None
+    if city and city.lower() not in "\n".join(page["title"] + "\n" + page["text"] for page in pages).lower():
+        raise ValueError(f"Website did not confirm the lead location ({city}); enter a verified URL")
     return {"lead": lead, "website": pages[0]["url"], "pages": pages, "warnings": errors}

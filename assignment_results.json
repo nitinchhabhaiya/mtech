@@ -1,0 +1,203 @@
+{
+  "generated_at": "2026-12-12T14:08:21.638464+00:00",
+  "model": "gpt-6-luna",
+  "total": 15,
+  "completed": 5,
+  "failed": 10,
+  "results": [
+    {
+      "lead": "https://www.houstonroofingonline.com",
+      "status": "completed",
+      "website": "https://houstonroofingonline.com/",
+      "brief": {
+        "overview": "Houston Roofing & Construction is a Houston-area roofing and siding contractor founded in 2009, serving residential, commercial, and multifamily properties.",
+        "product_service": "Roof replacement, repairs, inspections, maintenance, commercial and multifamily roofing, siding replacement, roof insurance-claim support, and financing.",
+        "target_customer": "Houston-area homeowners, commercial property owners and managers, businesses, and multifamily property owners.",
+        "b2b_reason": "The website explicitly describes projects for businesses and property managers, as well as commercial and multifamily roofing services.",
+        "b2b_decision": "Yes",
+        "b2b_evidence": "Real Projects For Businesses, Property Managers & Multi-Family Communities",
+        "sales_questions": [
+          "How do you currently plan commercial roof inspections and maintenance across your Houston properties?",
+          "What factors matter most when you choose between repairing and replacing a commercial roof?",
+          "How do you coordinate roofing projects to minimize disruption to tenants or business operations?"
+        ],
+        "source_urls": [
+          "https://houstonroofingonline.com/",
+          "https://houstonroofingonline.com/commercial-roofing-services-houston-tx/commercial-roof-repair/",
+          "https://houstonroofingonline.com/commercial-roofing-services-houston-tx/commercial-roof-replacement-houston/",
+          "https://houstonroofingonline.com/commercial-and-multi-family-roofing-gallery-houston/"
+        ]
+      },
+      "error": null
+    },
+    {
+      "lead": "BrightPlay Turf – Artificial Turf & Landscaping, Chicago IL",
+      "status": "completed",
+      "website": "https://brightplayturf.com/",
+      "brief": {
+        "overview": "BrightPlay Turf installs customized artificial turf for residential and commercial properties across the Chicago region.",
+        "product_service": "Artificial turf installation for backyards, playgrounds, dog parks, sports fields, business landscapes, courtyards, and rooftops. The company prepares the site and base, installs and secures the turf, adds infill, and completes a walkthrough. It offers free quotes.",
+        "target_customer": "Homeowners, businesses, property managers, and organizations in the Chicago area seeking low-maintenance turf for residential, commercial, recreational, or pet spaces.",
+        "b2b_reason": "The website explicitly describes working with businesses, property managers, and organizations, and offers commercial turf installation.",
+        "b2b_decision": "Yes",
+        "b2b_evidence": "Our expert team works closely with businesses, property managers, and organizations to create clean, low-maintenance outdoor areas that look great year-round and withstand heavy daily use.",
+        "sales_questions": [
+          "What types of commercial projects—such as playgrounds, sports fields, or rooftop terraces—are you prioritizing in the Chicago area?",
+          "How do you assess site drainage and foundation requirements before preparing a commercial turf installation quote?",
+          "Which turf products or safety standards do you use for playgrounds and other high-traffic commercial spaces?"
+        ],
+        "source_urls": [
+          "https://brightplayturf.com/",
+          "https://brightplayturf.com/about/",
+          "https://brightplayturf.com/commercial-turf-installation/"
+        ]
+      },
+      "error": null
+    },
+    {
+      "lead": "https://www.springhilllandscaping.com",
+      "status": "completed",
+      "website": "https://www.springhilllandscaping.com/",
+      "brief": {
+        "overview": "King of the Hill is a landscaping and property maintenance company serving Hernando County and Central Florida.",
+        "product_service": "Residential and commercial lawn maintenance and care, including mowing, fertilization, landscape design and installation, sod, tree and shrub care, fencing, weed control, and dump services.",
+        "target_customer": "Residential property owners and commercial property owners or managers.",
+        "b2b_reason": "The website explicitly offers lawn maintenance and care to commercial customers and promotes commercial property maintenance.",
+        "b2b_decision": "Yes",
+        "b2b_evidence": "We provide residential and commercial lawn maintenance and lawn care services, ranging from mowing to fertilization and more.",
+        "sales_questions": [
+          "What types of commercial properties do you maintain most often in Central Florida?",
+          "How do you scope lawn maintenance and landscaping work for commercial properties?",
+          "Are dump services available as part of your commercial property maintenance offering?"
+        ],
+        "source_urls": [
+          "https://www.springhilllandscaping.com/",
+          "http://springhilllandscaping.com/index.php/services/",
+          "https://springhilllandscaping.com/index.php/king-of-the-hill-services/",
+          "https://springhilllandscaping.com/index.php/products-compare/"
+        ]
+      },
+      "error": null
+    },
+    {
+      "lead": "Joe's Backyard Landscaping – Phoenix AZ",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "No reliable company website found; enter a verified URL instead"
+    },
+    {
+      "lead": "https://www.centraltexasbarkery.com",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "Website host could not be resolved: www.centraltexasbarkery.com"
+    },
+    {
+      "lead": "Sunrise Plumbing & Drain Services – Tampa FL",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "No reliable company website found; enter a verified URL instead"
+    },
+    {
+      "lead": "https://www.denverlockandsafe.com",
+      "status": "completed",
+      "website": "https://denverlockandsafe.com/",
+      "brief": {
+        "overview": "Denver Lock And Safe is a 24/7 mobile locksmith serving Denver, Colorado and nearby areas.",
+        "product_service": "Residential, commercial, automotive, and emergency locksmith services, including lock installation, repair, maintenance, key cutting, rekeying, master key systems, and lockout assistance.",
+        "target_customer": "Residential customers, vehicle owners, and businesses needing locksmith and property-security services in the Denver area.",
+        "b2b_reason": "The website explicitly markets commercial locksmith services to businesses, including security work for commercial premises.",
+        "b2b_decision": "Yes",
+        "b2b_evidence": "For all your commercial locksmithing problems, there is but one solution – Denver Lock And Safe. Hire us today!",
+        "sales_questions": [
+          "How do you currently handle recurring commercial lock maintenance and inspections for Denver-area businesses?",
+          "Are you looking to expand your commercial offerings for high-security locks, master key systems, or keyless entry?",
+          "What dispatch or scheduling challenges do your 24/7 mobile locksmith teams face across your service area?"
+        ],
+        "source_urls": [
+          "https://denverlockandsafe.com/",
+          "https://denverlockandsafe.com/10-key-locksmith-services.html",
+          "https://denverlockandsafe.com/commercial-lockout.html",
+          "https://denverlockandsafe.com/commercial-locksmith.html"
+        ]
+      },
+      "error": null
+    },
+    {
+      "lead": "Green Leaf Lawn Care – Columbus OH",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "No usable website text was extracted. https://greenleaflawncare.com/: HTTP Error 403: Forbidden"
+    },
+    {
+      "lead": "https://www.redtruckbakery.com",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "No usable website text was extracted. https://www.redtruckbakery.com/: Website redirected to a different domain; verify the lead URL"
+    },
+    {
+      "lead": "Blue Ridge HVAC Services – Roanoke VA",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "Website did not confirm the lead location (Roanoke); enter a verified URL"
+    },
+    {
+      "lead": "Acme Roofing & Construction – Dallas TX",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "No reliable company website found; enter a verified URL instead"
+    },
+    {
+      "lead": "https://www.bostonplumbing.com",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "No usable website text was extracted. "
+    },
+    {
+      "lead": "Pacific Northwest Tree Care – Portland OR",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "No reliable company website found; enter a verified URL instead"
+    },
+    {
+      "lead": "Maple Street Auto Repair – Madison WI",
+      "status": "failed",
+      "website": null,
+      "brief": null,
+      "error": "No reliable company website found; enter a verified URL instead"
+    },
+    {
+      "lead": "https://www.piedmontmoving.com",
+      "status": "completed",
+      "website": "https://www.piedmontmoving.com/",
+      "brief": {
+        "overview": "Piedmont Moving Systems is a family-owned Bay Area logistics and moving company operating since 1981, with an 84,000-square-foot storage facility in San Jose.",
+        "product_service": "Commercial and office relocations, high-tech and data center moves, specialized transport, logistics and supply chain management, warehousing, packing and crating, rigging, liftgate services, and furniture installation.",
+        "target_customer": "Businesses and commercial teams in healthcare, biotech, technology, telecommunications, industrial, hospitality, retail, and other sectors needing equipment transport, relocation, logistics, or storage.",
+        "b2b_reason": "The website explicitly describes moving services tailored to local businesses and commercial customers, and names business and industry clients.",
+        "b2b_decision": "Yes",
+        "b2b_evidence": "Today, this Silicon Valley-based transportation company provides comprehensive moving services that are tailored to the needs of local businesses.",
+        "sales_questions": [
+          "What upcoming office, laboratory, or data center relocations could benefit from a dedicated Move Coordinator?",
+          "Do you need short- or long-term storage for high-value equipment at Piedmont’s San Jose warehouse?",
+          "Which logistics or distribution challenges are you looking to address for your healthcare, technology, or industrial operations?"
+        ],
+        "source_urls": [
+          "https://www.piedmontmoving.com/",
+          "https://www.piedmontmoving.com/about-us",
+          "https://www.piedmontmoving.com/commercial-movers",
+          "https://www.piedmontmoving.com/industry-solutions"
+        ]
+      },
+      "error": null
+    }
+  ]
+}
