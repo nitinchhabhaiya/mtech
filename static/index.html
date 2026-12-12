@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Intelligence Automator</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#172438;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}main{max-width:1040px;margin:auto;padding:32px 20px 70px}h1{margin:0;font-size:2rem}h2{font-size:1.25rem;margin:0 0 16px}p{line-height:1.5}.muted{color:#57667a}.panel,.card{background:white;border:1px solid #dce3ec;border-radius:12px;padding:22px;margin-top:20px;box-shadow:0 2px 10px #203c5a0a}textarea{width:100%;height:180px;border:1px solid #b9c5d4;border-radius:8px;padding:12px;font:inherit;resize:vertical}input[type=file]{display:block;margin:10px 0 16px}button{border:0;background:#174ea6;color:white;border-radius:8px;padding:11px 16px;font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:default}.secondary{background:#e7eef9;color:#174ea6;margin-left:8px}.error{color:#a22222}.pill{display:inline-block;border-radius:999px;padding:3px 10px;background:#e9edf2;font-size:.85rem}.yes{background:#d7f4e2;color:#12603a}.no{background:#f7e9df;color:#894a1c}dl{display:grid;grid-template-columns:170px 1fr;gap:8px 12px;margin:14px 0}dt{font-weight:700}dd{margin:0;line-height:1.45}ul{padding-left:22px}li{margin:6px 0}a{color:#174ea6;overflow-wrap:anywhere}.sources{font-size:.9rem}.progress{font-weight:700}
+  </style>
+</head>
+<body><main>
+  <h1>Sales Intelligence Automator</h1>
+  <p class="muted">Research public company websites and create source linked sales briefs.</p>
+  <section class="panel"><h2>Analyze leads</h2>
+    <label for="leads">Enter one website URL or company name per line</label>
+    <textarea id="leads" placeholder="https://example.com&#10;Example Company – Chicago IL"></textarea>
+    <label for="file">Or upload a CSV or text file</label><input id="file" type="file" accept=".csv,.txt,text/csv,text/plain">
+    <button id="run">Run analysis</button><button id="sample" class="secondary">Load assignment leads</button>
+    <p class="muted">Maximum 50 leads. Company names use web search to locate a likely official website; review the URL shown in each result.</p>
+    <p id="message" role="status"></p>
+  </section>
+  <section class="panel"><h2>Results</h2><label for="history">Saved jobs</label> <select id="history"><option value="">Select a job</option></select><p id="progress" class="progress">No job started.</p><div id="results"></div></section>
+</main><script>
+const $=id=>document.getElementById(id);let timer;
+async function loadHistory(){const jobs=await(await fetch('/api/jobs')).json();const select=$('history');const current=select.value;select.replaceChildren(new Option('Select a job',''));for(const job of jobs)select.add(new Option(`${new Date(job.created_at).toLocaleString()} — ${job.completed}/${job.total} processed`,job.id));select.value=current}
+$('history').onchange=()=>{clearTimeout(timer);if($('history').value)poll($('history').value)};
+loadHistory().catch(()=>{});
+$('sample').onclick=async()=>{$('leads').value=await(await fetch('/api/leads')).text()};
+$('run').onclick=async()=>{
+  $('message').textContent='';$('results').replaceChildren();clearTimeout(timer);
+  let upload='';const file=$('file').files[0];if(file)upload=await file.text();
+  $('run').disabled=true;
+  try{const response=await fetch('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leads:$('leads').value,upload,upload_name:file?.name||''})});const job=await response.json();if(!response.ok)throw Error(job.error||'Could not start job');$('progress').textContent=`Processing 0 of ${job.total} leads…`;await loadHistory();$('history').value=job.id;poll(job.id)}
+  catch(e){$('message').className='error';$('message').textContent=e.message;$('run').disabled=false}
+};
+async function poll(id){try{const job=await(await fetch('/api/jobs/'+id)).json();$('progress').textContent=`${job.completed} of ${job.total} processed · ${job.status}`;render(job.briefs);if(job.status==='running')timer=setTimeout(()=>poll(id),1500);else{$('run').disabled=false;loadHistory().catch(()=>{})}}catch(e){$('message').className='error';$('message').textContent=e.message;$('run').disabled=false}}
+function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node}
+function field(dl,label,value){dl.append(el('dt',label),el('dd',value||'—'))}
+function render(rows){const root=$('results');root.replaceChildren();for(const row of rows){const card=el('article',undefined,'card');card.append(el('h3',row.lead));if(row.status==='pending'){card.append(el('p','Waiting to process…','muted'))}else if(row.status==='failed'){card.append(el('p',row.error,'error'))}else{const b=row.brief;card.append(el('span',`B2B: ${b.b2b_decision}`,'pill '+b.b2b_decision.toLowerCase()));const dl=el('dl');field(dl,'Overview',b.overview);field(dl,'Product or service',b.product_service);field(dl,'Target customer',b.target_customer);field(dl,'Qualification reason',b.b2b_reason);if(b.b2b_evidence)field(dl,'Website evidence','“'+b.b2b_evidence+'”');card.append(dl,el('h4','Sales questions'));const list=el('ol');for(const q of b.sales_questions)list.append(el('li',q));card.append(list);const sources=el('p',undefined,'sources');sources.append(el('strong','Sources: '));b.source_urls.forEach((url,i)=>{if(i)sources.append(document.createTextNode(' · '));const a=el('a',url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a)});card.append(sources)}root.append(card)}}
+</script></body></html>
